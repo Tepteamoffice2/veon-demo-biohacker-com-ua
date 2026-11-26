@@ -1,0 +1,114 @@
+/* Hallmark · shape: intent-index (goal switcher → goal panel → indexes → night conditions) · genre: editorial · theme: custom · job: buy · idea: "Доба біохакера: магазин розкладено за ритмом дня — ціль обирають на шкалі від ранкової енергії до нічного сну, а сторінка темнішає від ранку до ночі" · vibe: "янтарний ранок, лабораторна точність, тепла ніч"
+ * paper: #FFFFFF · surface: absolute · accent: #EF9F27 · display: Science Gothic · body: TikTok Sans · hero: full-bleed amber, wide H1, interactive day scale of 5 goals with product counts, one Telegram button, conditions horizon at the fold · nav: sticky bar (amber → white → night), 6 anchors + catalog panel, phone + manager button; burger + bottom manager bar on mobile · footer: night, anchors, legal links, disclaimer, socials small · imagery: the product · signature: amber day scale with a moving sun; the page darkens from morning to night
+ * axes: light/grotesk-sans/chromatic-amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: E (product cards are a familiar shape), answered with horizontal cards in one goal panel instead of carousels, typographic indexes for substances and data bars for brands */
+/* Hallmark · waive 7b · tokens.css --color-white #FFFFFF · approved concept.md palette: «День — белый #FFFFFF», the client's packshots are photographed on white and need a neutral field; amber (morning) and #1E0F0A (night) carry the warmth */
+/* Hallmark · answer WARN 11 · .card:hover img scale(1.03) is motion effect 5 of concept.md «Движение» (200 ms, off under reduced motion) */
+/* Hallmark · answer WARN F4 · one filled primary per context: ink/amber on day and morning, amber/night only inside the night blocks (concept.md «Кнопки»); .btn--line is an outline */
+/* Hallmark · waive 77 · #stany chip row · concept.md «Сетка и композиция»: «воздушная строка чипов» between the dense goal panel and the large substance index is the planned change of density; 10 health directions are the only facts this block has */
+/* Hallmark · answer WARN F19 · 700 only for the H1 (concept.md typography table), 650/600 display, 400/500 body: the table is the approved scale */
+/* Hallmark · waive 72 · a.scale__seg · the day scale is a data strip: the 96 px counts align to the same 16 px inset as the goal name and time label (concept.md «Шкала дня»), padding by the numeral's em would break the five-column grid */
+/* Hallmark · waive 23 · amber ≈94% of the first screen · approved concept.md «Ранок — сплошной янтарь #EF9F27 (первый экран)»: the drenched morning is the idea («Доба біохакера»), the page turns white (day) right after the fold and night at the end */
+/* Client design tokens: ONLY from design/concept.md (veon-concept: colors, fonts). */
+
+@font-face {
+  font-family: "Science Gothic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  src: url(/fonts/science-gothic-cyrillic-wdth-normal.woff2) format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Science Gothic";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  font-stretch: 50% 200%;
+  src: url(/fonts/science-gothic-latin-wdth-normal.woff2) format("woff2-variations");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+2122, U+2212;
+}
+@font-face {
+  font-family: "TikTok Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url(/fonts/tiktok-sans-cyrillic-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "TikTok Sans";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 900;
+  src: url(/fonts/tiktok-sans-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+2010-2027, U+2030-203A, U+2122, U+2212;
+}
+/* Metric fallbacks (measured against Arial on the page's own text): keep line breaks close while fonts load. */
+@font-face { font-family: "Science Gothic Fallback"; src: local("Arial"); size-adjust: 140%; }
+@font-face { font-family: "TikTok Sans Fallback"; src: local("Arial"); size-adjust: 107%; }
+
+:root {
+  /* Palette — design/concept.md, «Палитра и контраст» */
+  --color-amber: #EF9F27;        /* ранок / акцент */
+  --color-ink: #0A0A0A;          /* чорнило */
+  --color-white: #FFFFFF;        /* день, фон */
+  --color-surface: #F3F1EC;      /* день, поверхня */
+  --color-muted: #57534E;        /* вторинний текст на світлому */
+  --color-muted-amber: #4A3B2E;  /* вторинний текст на янтарі */
+  --color-border: #8C877F;       /* межа UI: чипи, поля */
+  --color-line: #E2DED6;         /* лише розділювачі */
+  --color-night: #1E0F0A;        /* ніч, фон */
+  --color-night-text: #F6E7DA;   /* ніч, текст */
+  --color-night-muted: #BFA595;  /* ніч, вторинний */
+  --color-sale: #B42318;         /* ціна розпродажу */
+  --color-night-line: color-mix(in srgb, var(--color-night-text) 18%, transparent);
+  --color-amber-shade: color-mix(in srgb, var(--color-ink) 8%, transparent);
+
+  /* Base names used by global.css */
+  --color-bg: var(--color-white);
+  --color-text: var(--color-ink);
+  --color-accent: var(--color-amber);
+
+  /* Type */
+  --font-display: "Science Gothic", "Science Gothic Fallback", Arial, sans-serif;
+  --font-body: "TikTok Sans", "TikTok Sans Fallback", Arial, sans-serif;
+  --wdth-wide: 125%;
+  --fs-h1: clamp(2.25rem, 1.23rem + 4.19vw, 5rem);       /* 36 → 80 */
+  --fs-num: clamp(3rem, 1.89rem + 4.57vw, 6rem);         /* 48 → 96 */
+  --fs-h2: clamp(1.875rem, 1.456rem + 1.714vw, 3rem);    /* 30 → 48 */
+  --fs-h3: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);   /* 20 → 24 */
+  --fs-body: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem); /* 16 → 17 */
+  --fs-small: clamp(0.8125rem, 0.79rem + 0.095vw, 0.875rem); /* 13 → 14 */
+
+  /* Space: 4/8 rhythm — 8 · 16 · 24 · 32 · 48 · 72 · 112 */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 3rem;
+  --s-6: 4.5rem;
+  --s-7: 7rem;
+  --section-y: clamp(var(--s-6), 3.4rem + 3.8vw, var(--s-7)); /* 72 → 112 */
+  --night-y: clamp(var(--s-5), 2.4rem + 2.3vw, var(--s-6));   /* 48 → 72 */
+  --gap: clamp(1rem, 0.81rem + 0.76vw, 1.5rem);               /* 16 → 24 */
+
+  /* Grid: 12 columns, container 1280, side fields 20 / 32 / 64 */
+  --space: clamp(1.25rem, 0.23rem + 4.19vw, 4rem);
+  --container: 1280px;
+
+  /* Shape and motion */
+  --radius: 6px;
+  --control-h: 3rem;
+  --header-h: 4.5rem;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 450ms;
+  --dur-fast: 200ms;
+  --dur-press: 120ms;
+  --focus-ring: 3px solid var(--color-ink);
+}
+
+@media (max-width: 47.99rem) {
+  :root { --header-h: 3.75rem; --control-h: 3.25rem; }
+}

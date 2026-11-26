@@ -1,0 +1,72 @@
+---
+import { asset } from "../lib/index";
+// Sticky header: amber on the morning hero, white in the day, night over the night blocks (data-tone, main.ts).
+// Height never changes (CLS 0). Catalogue panel and mobile menu are native popovers: they open without scripts.
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, categories, nav } from "../data/site";
+---
+<header class="site-header" data-tone="morning">
+  <span class="site-header__bg site-header__bg--day" aria-hidden="true"></span>
+  <span class="site-header__bg site-header__bg--night" aria-hidden="true"></span>
+  <div class="container site-header__row">
+    <a class="logo" href="#top" aria-label="БІОХАКЕР, на початок сторінки">
+      <img src={asset("img/mascot-144.webp")} width="44" height="44" alt="" decoding="async" fetchpriority="high" />
+      <span class="logo__word" aria-hidden="true">БІОХАКЕР</span>
+    </a>
+    <nav class="site-nav" aria-label="Головне меню">
+      <ul>
+        <li><a href={nav[0].href}>{nav[0].label}</a></li>
+        <li><button class="site-nav__catalog" type="button" popovertarget="catalog-panel" aria-haspopup="true">Каталог</button></li>
+        {nav.slice(1).map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <FutureLink class="icon-btn"><Icon name="search" /><span class="visually-hidden">Пошук</span></FutureLink>
+      <FutureLink class="icon-btn icon-btn--cart"><Icon name="cart" /><span class="visually-hidden">Кошик</span></FutureLink>
+      <a class="site-header__phone" href={contacts.tel} data-rec="W-R102">{contacts.phone}</a>
+      <a class="btn btn--ink site-header__tg" href={contacts.telegram} data-rec="W-R102">
+        <Icon name="telegram" size={20} />Написати менеджеру
+      </a>
+      <button class="icon-btn site-header__burger" type="button" popovertarget="menu" aria-label="Меню">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div id="catalog-panel" class="catalog-panel" popover>
+    <div class="container catalog-panel__inner">
+      <p class="catalog-panel__title">Каталог: 9 категорій, 2 073 товари</p>
+      <ul class="catalog-panel__list">
+        {categories.map((c) => <li><FutureLink class="catalog-panel__item">{c}</FutureLink></li>)}
+      </ul>
+      <button class="icon-btn catalog-panel__close" type="button" popovertarget="catalog-panel" popovertargetaction="hide" aria-label="Закрити каталог">
+        <Icon name="close" />
+      </button>
+    </div>
+  </div>
+
+  <div id="menu" class="menu" popover>
+    <div class="menu__top">
+      <span class="logo__word" aria-hidden="true">БІОХАКЕР</span>
+      <button class="icon-btn" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Закрити меню">
+        <Icon name="close" />
+      </button>
+    </div>
+    <nav aria-label="Меню розділів">
+      <ul class="menu__list">
+        {nav.map((n) => <li><a href={n.href} data-close-menu>{n.label}</a></li>)}
+        <li><a href="#kontakty" data-close-menu>Контакти</a></li>
+      </ul>
+      <p class="menu__label">Каталог</p>
+      <ul class="menu__cats">
+        {categories.map((c) => <li><FutureLink class="chip">{c}</FutureLink></li>)}
+      </ul>
+    </nav>
+    <div class="menu__channels" data-rec="W-R102">
+      <a class="btn btn--ink btn--wide" href={contacts.telegram}><Icon name="telegram" size={20} />Написати менеджеру</a>
+      <a class="btn btn--line btn--wide" href={contacts.tel}><Icon name="phone" size={20} />{contacts.phone}</a>
+      <a class="btn btn--line btn--wide" href={contacts.viber}><Icon name="viber" size={20} />Viber</a>
+    </div>
+  </div>
+</header>

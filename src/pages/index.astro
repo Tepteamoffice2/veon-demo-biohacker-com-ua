@@ -1,0 +1,313 @@
+---
+import { asset } from "../lib/index";
+// Homepage «Доба біохакера» — design/concept.md. Sections follow veon-concept: pidbir … kontakty.
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import Header from "../components/Header.astro";
+import FutureLink from "../components/FutureLink.astro";
+import ProductCard from "../components/ProductCard.astro";
+import Icon from "../components/Icon.astro";
+import "../styles/site.css";
+import { contacts, goals, defaultGoal, health, baza, sale, brands, guides, nav } from "../data/site";
+
+const title = "БІОХАКЕР — вітаміни, ноотропи й добавки для біохакінгу";
+const description = "2 073 добавки від 41 бренду: NOW Foods, Solgar, Life Extension. Підбір за ціллю, гайди, оплата plata by mono, відправка Новою поштою за 1–2 дні.";
+const maxBrand = Math.max(...brands.map((b) => b.count));
+
+const ld = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["OnlineStore", "Organization"],
+      "@id": "https://biohacker.com.ua/#store",
+      name: "Біохакер",
+      url: "https://biohacker.com.ua/",
+      logo: "https://biohacker.com.ua/wp-content/themes/biohacker/assets/img/mascot-144.webp",
+      telephone: "+380985600465",
+      email: contacts.email,
+      legalName: contacts.seller,
+      contactPoint: {
+        "@type": "ContactPoint",
+        contactType: "customer service",
+        telephone: "+380985600465",
+        email: contacts.email,
+        availableLanguage: "uk",
+        areaServed: "UA",
+      },
+      sameAs: [contacts.instagram, contacts.facebook, contacts.telegram],
+    },
+    { "@type": "WebSite", name: "Біохакер", url: "https://biohacker.com.ua/", inLanguage: "uk", publisher: { "@id": "https://biohacker.com.ua/#store" } },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <Fragment slot="head">
+    <link rel="preload" href={asset("fonts/science-gothic-cyrillic-wdth-normal.woff2")} as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#EF9F27" />
+    <link rel="icon" href={asset("img/mascot-144.webp")} type="image/webp" />
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+  </Fragment>
+  <Header slot="header" />
+
+  <!-- 1. Ранок: підбір -->
+  <Section id="pidbir" rec="W-R101,SEO-R003" class="hero" label="Підбір за ціллю">
+    <div class="container hero__inner">
+      <h1 class="hero__title">Добавки для біохакінгу — від ранкової енергії до сну і спокою</h1>
+      <div class="hero__lead">
+        <p class="hero__text">2 073 товари від 41 бренду. Оберіть ціль — покажемо, з чого почати.</p>
+        <div class="hero__actions" data-rec="W-R102,S-R012">
+          <a class="btn btn--ink btn--lg" href={contacts.telegram}><Icon name="telegram" size={20} />Написати менеджеру</a>
+          <a class="hero__phone" href={contacts.tel}>або {contacts.phone}</a>
+        </div>
+      </div>
+
+      <div class="scale" style={`--active:${defaultGoal}`} data-scale>
+        <div class="scale__track" role="tablist" aria-label="Ціль: оберіть час доби">
+          <span class="scale__sun" aria-hidden="true"><span></span></span>
+          {goals.map((g, i) => (
+            <a class="scale__seg" role="tab" id={`tab-${g.slug}`} href={`#goal-${g.slug}`}
+              aria-controls={`goal-${g.slug}`} aria-selected={i === defaultGoal ? "true" : "false"}
+              tabindex={i === defaultGoal ? 0 : -1} style={`--i:${i}`} data-goal={i}>
+              <span class="scale__time">{g.time}</span>
+              <span class="scale__body">
+                <span class="scale__name">{g.name}</span>
+                <span class="scale__count">{g.count}<span class="visually-hidden"> товарів</span></span>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <ul class="horizon" data-rec="W-R105" aria-label="Умови замовлення">
+        <li>Відправляємо Новою поштою за 1–2 робочі дні.</li>
+        <li>Оплата plata by mono або при отриманні.</li>
+        <li>Заявка на заміну — протягом 14 днів.</li>
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 2. День: товари обраної цілі -->
+  <Section id="tovary" rec="W-R104" class="day goals" label="Товари обраної цілі">
+    <div class="container">
+      {goals.map((g, i) => (
+        <div class:list={["goal", { "is-active": i === defaultGoal }]} id={`goal-${g.slug}`} role="tabpanel"
+          aria-labelledby={`tab-${g.slug}`} tabindex="-1" data-panel={i}>
+          <div class="goal__aside">
+            <p class="goal__time">{g.time}</p>
+            <h2 class="goal__title">{g.name}: <span class="nowrap">{g.count} товарів</span></h2>
+            <ul class="goal__links">
+              <li><FutureLink class="link">Усі {g.count} товарів цілі</FutureLink></li>
+              {g.guide && <li><FutureLink class="link">Гайд: {g.guide}</FutureLink></li>}
+              <li><a class="link" href={contacts.telegram} data-rec="W-R102">Запитати менеджера про підбір</a></li>
+            </ul>
+          </div>
+          <div class="goal__grid">
+            {g.products.map((p) => <ProductCard p={p} />)}
+          </div>
+        </div>
+      ))}
+    </div>
+  </Section>
+
+  <!-- 3. Стани здоров'я -->
+  <Section id="stany" rec="W-R104" class="day stany" label="Стан здоров’я">
+    <div class="container stany__inner">
+      <h2 class="h2 stany__title">Або почніть зі стану здоров’я</h2>
+      <ul class="stany__list">
+        {health.map((h) => <li><FutureLink class="chip">{h}</FutureLink></li>)}
+      </ul>
+    </div>
+  </Section>
+
+  <!-- 4. База: речовини -->
+  <Section id="baza" class="surface baza" label="Речовини">
+    <div class="container">
+      <div class="baza__head">
+        <h2 class="h2">База: вісім речовин, з яких починають</h2>
+        <FutureLink class="link">Усі компоненти</FutureLink>
+      </div>
+      <ol class="baza__list">
+        {baza.map((b) => (
+          <li>
+            <FutureLink class="baza__item">
+              <span class="baza__name">{b.name}</span>
+              <span class="baza__count">{b.count}</span>
+              <span class="baza__unit">товарів</span>
+            </FutureLink>
+          </li>
+        ))}
+      </ol>
+      <p class="baza__ask">Не знайшли потрібну форму чи дозування? <a class="link" href={contacts.telegram} data-rec="W-R102">Напишіть менеджеру в Telegram</a></p>
+    </div>
+  </Section>
+
+  <!-- 5. Розпродаж -->
+  <Section id="aktsii" class="day aktsii" label="Розпродаж">
+    <div class="container">
+      <div class="aktsii__head">
+        <h2 class="h2">Розпродаж</h2>
+        <FutureLink class="link">Усі акції</FutureLink>
+      </div>
+      <div class="aktsii__list">
+        {sale.map((p) => <ProductCard p={p} variant="sale" />)}
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Бренди -->
+  <Section id="brendy" class="surface brendy" label="Бренди">
+    <div class="container brendy__inner">
+      <div class="brendy__head">
+        <h2 class="h2">41 бренд. Найбільші за асортиментом</h2>
+        <p class="muted">Довжина смуги — кількість товарів бренду в каталозі.</p>
+        <FutureLink class="link">Усі 41 бренд</FutureLink>
+        <p class="brendy__ask">Не знайшли бренд? <a class="link" href={contacts.telegram} data-rec="W-R102">Напишіть менеджеру в Telegram</a></p>
+      </div>
+      <ol class="bars" data-reveal>
+        {brands.map((b, i) => (
+          <li>
+            <FutureLink class="bar" >
+              <span class="bar__name">{b.name}</span>
+              <span class="bar__track" aria-hidden="true">
+                <span class="bar__fill" style={`--w:${(b.count / maxBrand).toFixed(3)};--d:${i * 40}ms`}></span>
+              </span>
+              <span class="bar__count">{b.count}<span class="visually-hidden"> товарів</span></span>
+            </FutureLink>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </Section>
+
+  <div class="night" data-night>
+    <!-- 7. Ніч: гайди -->
+    <Section id="haidy" class="haidy" label="Гайди">
+      <div class="container">
+        <h2 class="h2">Шість гайдів, щоб обрати без поспіху</h2>
+        <ul class="guides">
+          {guides.map((g) => (
+            <li>
+              <FutureLink class="guide">
+                <span class="guide__topic">{g.topic}</span>
+                <h3 class="guide__title">{g.title}</h3>
+                <span class="guide__time">4 хв читання</span>
+                <Icon name="arrow" class="guide__arrow" />
+              </FutureLink>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+
+    <!-- 8. Доставка, оплата, повернення -->
+    <Section id="zamovlennia" rec="W-R105" class="terms" label="Доставка, оплата і повернення">
+      <div class="container terms__inner">
+        <div class="terms__head">
+          <h2 class="h2">Доставка, оплата і повернення</h2>
+          <p class="night-muted">Без дрібного шрифту: як є зараз.</p>
+        </div>
+        <div class="terms__list">
+          <details name="terms" open>
+            <summary><span>Доставка</span><Icon name="plus" class="terms__icon" /></summary>
+            <div class="terms__body">
+              <p>Лише Новою поштою — у відділення або поштомат, по всій Україні. Відправляємо зазвичай за 1–2 робочі дні, доставка триває 1–3 дні залежно від міста.</p>
+              <p>Вартість — за тарифом Нової пошти, при отриманні. Кур’єрської доставки поки немає, порогу безкоштовної доставки теж.</p>
+            </div>
+          </details>
+          <details name="terms">
+            <summary><span>Оплата</span><Icon name="plus" class="terms__icon" /></summary>
+            <div class="terms__body">
+              <p>Онлайн через plata by mono: Apple Pay, Google Pay або картка будь-якого банку. Або накладений платіж — оплата при отриманні на Новій пошті.</p>
+              <p>Неоплачене онлайн-замовлення автоматично скасовується через 1 годину.</p>
+            </div>
+          </details>
+          <details name="terms">
+            <summary><span>Обмін і повернення</span><Icon name="plus" class="terms__icon" /></summary>
+            <div class="terms__body">
+              <p>Товар належної якості не повертається. Заявку на заміну або повернення приймаємо протягом 14 днів, якщо надійшов не той товар, пошкоджене пакування або прострочений термін.</p>
+              <p>Рішення — за 3 робочі дні, кошти повертаємо за 7 робочих днів, доставку в такому разі оплачує магазин.</p>
+            </div>
+          </details>
+          <p class="terms__ask">Питання щодо замовлення? <a class="link" href={contacts.telegram} data-rec="W-R102">Запитайте менеджера</a></p>
+        </div>
+      </div>
+    </Section>
+
+    <!-- 9. Менеджер -->
+    <Section id="kontakty" rec="W-R102,W-R105" class="contact" label="Контакти">
+      <div class="container contact__inner">
+        <div class="contact__main">
+          <h2 class="h2">Замовлення приймає менеджер</h2>
+          <p class="contact__text">Telegram «Менеджер Біохакер», Viber або дзвінок — оберіть зручний канал.</p>
+          <a class="btn btn--amber btn--lg" href={contacts.telegram}><Icon name="telegram" size={22} />Написати в Telegram</a>
+          <a class="contact__phone" href={contacts.tel}>{contacts.phone}</a>
+          <ul class="contact__more">
+            <li><a class="link" href={contacts.viber}><Icon name="viber" size={20} />Viber</a></li>
+            <li><a class="link" href={`mailto:${contacts.email}`}><Icon name="mail" size={20} />{contacts.email}</a></li>
+          </ul>
+        </div>
+        <div class="contact__seller" data-rec="W-R105">
+          <span class="contact__mascot"><img src={asset("img/mascot-144.webp")} width="72" height="72" alt="Маскот БІОХАКЕР" loading="lazy" decoding="async" /></span>
+          <dl>
+            <div><dt>Продавець за публічною офертою</dt><dd>{contacts.seller}</dd></div>
+            <div><dt>Склад</dt><dd>{contacts.warehouse}</dd></div>
+            <div><dt>Доставка</dt><dd>Нова пошта по всій Україні</dd></div>
+          </dl>
+        </div>
+      </div>
+    </Section>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <div class="footer__brand">
+          <span class="logo__word">БІОХАКЕР</span>
+          <p class="night-muted">Дієтичні добавки не є лікарськими засобами. Перед застосуванням порадьтеся з лікарем.</p>
+        </div>
+        <nav class="footer__nav" aria-label="Розділи сторінки">
+          <ul>
+            {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+            <li><a href="#kontakty">Контакти</a></li>
+          </ul>
+        </nav>
+        <ul class="footer__legal">
+          <li><FutureLink>Публічна оферта</FutureLink></li>
+          <li><FutureLink>Політика конфіденційності</FutureLink></li>
+          <li><FutureLink>Файли cookie</FutureLink></li>
+        </ul>
+        <ul class="footer__social" data-rec="S-R013">
+          <li><a href={contacts.instagram} aria-label="Instagram"><Icon name="instagram" size={20} /></a></li>
+          <li><a href={contacts.facebook} aria-label="Facebook"><Icon name="facebook" size={20} /></a></li>
+        </ul>
+        <p class="footer__copy"><span>© 2026 БІОХАКЕР</span><span>{contacts.seller}</span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Mobile: bottom manager bar (after the first screen) and the one-line cookie notice above it -->
+  <div class="bottom-bar" data-rec="W-R102" data-bottom-bar>
+    <a class="btn btn--amber bottom-bar__tg" href={contacts.telegram}><Icon name="telegram" size={20} />Написати менеджеру</a>
+    <a class="icon-btn bottom-bar__call" href={contacts.tel} aria-label={`Подзвонити: ${contacts.phone}`}><Icon name="phone" /></a>
+  </div>
+  <div class="cookie is-waiting" data-rec="W-R103" data-cookie hidden>
+    <p>Ми використовуємо cookie<span class="cookie__more"> для аналітики й реклами</span>. <FutureLink class="link">Докладніше</FutureLink></p>
+    <button class="cookie__ok" type="button" data-cookie-ok>Добре</button>
+  </div>
+
+  <dialog class="sheet" data-sheet aria-labelledby="sheet-title" data-rec="W-R102">
+    <div class="sheet__inner">
+      <button class="icon-btn sheet__close" type="button" data-sheet-close aria-label="Закрити"><Icon name="close" /></button>
+      <p class="sheet__kicker" id="sheet-title">Замовлення через менеджера</p>
+      <p class="sheet__name" data-sheet-name></p>
+      <p class="sheet__price" data-sheet-price></p>
+      <button class="btn btn--line sheet__copy" type="button" data-copy><Icon name="copy" size={20} /><span data-copy-label>Скопіювати назву</span></button>
+      <p class="sheet__hint">Надішліть назву менеджеру або назвіть її під час дзвінка.</p>
+      <div class="sheet__channels">
+        <a class="btn btn--ink btn--wide" href={contacts.telegram}><Icon name="telegram" size={20} />Telegram</a>
+        <a class="btn btn--line btn--wide" href={contacts.viber}><Icon name="viber" size={20} />Viber</a>
+        <a class="btn btn--line btn--wide" href={contacts.tel}><Icon name="phone" size={20} />Подзвонити {contacts.phone}</a>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../scripts/main.ts"></script>
+</Base>

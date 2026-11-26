@@ -1,0 +1,18 @@
+---
+import { asset } from "../lib/index";
+import Base from "../layouts/Base.astro";
+import "../styles/site.css";
+import { contacts } from "../data/site";
+---
+<Base lang="uk" title="Сторінку не знайдено — БІОХАКЕР" description="Сторінку не знайдено.">
+  <section class="hero" style="min-height:100svh;display:grid;align-items:center">
+    <div class="container hero__inner">
+      <h1 class="hero__title">Цієї сторінки немає</h1>
+      <p class="hero__text">Поверніться на головну або напишіть менеджеру — підкажемо, де шукати.</p>
+      <div class="hero__actions">
+        <a class="btn btn--ink btn--lg" href={asset("")}>На головну</a>
+        <a class="hero__phone" href={contacts.telegram}>Написати менеджеру</a>
+      </div>
+    </div>
+  </section>
+</Base>
